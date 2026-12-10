@@ -6,6 +6,16 @@ with a Random Forest regressor, served two ways:
 * **Flask** web form + JSON REST API: `flask_app/`
 * **Streamlit** interactive UI: `streamlit_app/`
 
+## Live demo
+
+| App | Link |
+|---|---|
+| Streamlit UI | https://car-price-ui.onrender.com |
+| Flask web form + API | https://car-price-api-two0.onrender.com |
+| API health check | https://car-price-api-two0.onrender.com/health |
+
+Hosted on Render's free plan: the first visit after a quiet period can take up to a minute while the app wakes up.
+
 ## Model results
 
 | Metric | Value |
