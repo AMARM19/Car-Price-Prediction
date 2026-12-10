@@ -1,0 +1,256 @@
+{
+  "numeric": {
+    "symboling": {
+      "min": -2.0,
+      "max": 3.0,
+      "default": 1.0
+    },
+    "normalized-losses": {
+      "min": 65.0,
+      "max": 256.0,
+      "default": 115.0
+    },
+    "wheel-base": {
+      "min": 86.6,
+      "max": 120.9,
+      "default": 97.0
+    },
+    "length": {
+      "min": 141.1,
+      "max": 208.1,
+      "default": 173.2
+    },
+    "width": {
+      "min": 60.3,
+      "max": 72.0,
+      "default": 65.5
+    },
+    "height": {
+      "min": 47.8,
+      "max": 59.8,
+      "default": 54.1
+    },
+    "curb-weight": {
+      "min": 1488.0,
+      "max": 4066.0,
+      "default": 2414.0
+    },
+    "engine-size": {
+      "min": 61.0,
+      "max": 326.0,
+      "default": 120.0
+    },
+    "bore": {
+      "min": 2.54,
+      "max": 3.94,
+      "default": 3.31
+    },
+    "stroke": {
+      "min": 2.07,
+      "max": 4.17,
+      "default": 3.29
+    },
+    "compression-ratio": {
+      "min": 7.0,
+      "max": 23.0,
+      "default": 9.0
+    },
+    "horsepower": {
+      "min": 48.0,
+      "max": 262.0,
+      "default": 95.0
+    },
+    "peak-rpm": {
+      "min": 4150.0,
+      "max": 6600.0,
+      "default": 5200.0
+    },
+    "city-mpg": {
+      "min": 13.0,
+      "max": 49.0,
+      "default": 24.0
+    },
+    "highway-mpg": {
+      "min": 16.0,
+      "max": 54.0,
+      "default": 30.0
+    }
+  },
+  "categorical": {
+    "make": {
+      "options": [
+        "alfa-romero",
+        "audi",
+        "bmw",
+        "chevrolet",
+        "dodge",
+        "honda",
+        "isuzu",
+        "jaguar",
+        "mazda",
+        "mercedes-benz",
+        "mercury",
+        "mitsubishi",
+        "nissan",
+        "peugot",
+        "plymouth",
+        "porsche",
+        "renault",
+        "saab",
+        "subaru",
+        "toyota",
+        "volkswagen",
+        "volvo"
+      ],
+      "default": "toyota"
+    },
+    "fuel-type": {
+      "options": [
+        "diesel",
+        "gas"
+      ],
+      "default": "gas"
+    },
+    "aspiration": {
+      "options": [
+        "std",
+        "turbo"
+      ],
+      "default": "std"
+    },
+    "num-of-doors": {
+      "options": [
+        "four",
+        "two"
+      ],
+      "default": "four"
+    },
+    "body-style": {
+      "options": [
+        "convertible",
+        "hardtop",
+        "hatchback",
+        "sedan",
+        "wagon"
+      ],
+      "default": "sedan"
+    },
+    "drive-wheels": {
+      "options": [
+        "4wd",
+        "fwd",
+        "rwd"
+      ],
+      "default": "fwd"
+    },
+    "engine-location": {
+      "options": [
+        "front",
+        "rear"
+      ],
+      "default": "front"
+    },
+    "engine-type": {
+      "options": [
+        "dohc",
+        "l",
+        "ohc",
+        "ohcf",
+        "ohcv",
+        "rotor"
+      ],
+      "default": "ohc"
+    },
+    "num-of-cylinders": {
+      "options": [
+        "eight",
+        "five",
+        "four",
+        "six",
+        "three",
+        "twelve",
+        "two"
+      ],
+      "default": "four"
+    },
+    "fuel-system": {
+      "options": [
+        "1bbl",
+        "2bbl",
+        "4bbl",
+        "idi",
+        "mfi",
+        "mpfi",
+        "spdi",
+        "spfi"
+      ],
+      "default": "mpfi"
+    }
+  },
+  "feature_order": [
+    "symboling",
+    "normalized-losses",
+    "wheel-base",
+    "length",
+    "width",
+    "height",
+    "curb-weight",
+    "engine-size",
+    "bore",
+    "stroke",
+    "compression-ratio",
+    "horsepower",
+    "peak-rpm",
+    "city-mpg",
+    "highway-mpg",
+    "make",
+    "fuel-type",
+    "aspiration",
+    "num-of-doors",
+    "body-style",
+    "drive-wheels",
+    "engine-location",
+    "engine-type",
+    "num-of-cylinders",
+    "fuel-system"
+  ],
+  "metrics": {
+    "cv_r2_mean": 0.86,
+    "cv_r2_std": 0.051,
+    "test_r2": 0.927,
+    "test_mae": 1894.0,
+    "test_rmse": 2995.0,
+    "test_mape_pct": 10.3,
+    "n_train": 160,
+    "n_test": 41
+  },
+  "importance": {
+    "engine-size": 0.6485,
+    "curb-weight": 0.2007,
+    "highway-mpg": 0.0506,
+    "width": 0.0151,
+    "horsepower": 0.0135,
+    "make": 0.0091,
+    "city-mpg": 0.0072,
+    "normalized-losses": 0.0068,
+    "length": 0.0065,
+    "wheel-base": 0.0059,
+    "compression-ratio": 0.0057,
+    "peak-rpm": 0.0044,
+    "bore": 0.0041,
+    "height": 0.004,
+    "stroke": 0.0032,
+    "body-style": 0.003,
+    "engine-type": 0.002,
+    "num-of-cylinders": 0.0018,
+    "aspiration": 0.0017,
+    "fuel-system": 0.0016,
+    "drive-wheels": 0.0015,
+    "num-of-doors": 0.001,
+    "symboling": 0.001,
+    "fuel-type": 0.0009,
+    "engine-location": 0.0001
+  },
+  "price_min": 5118.0,
+  "price_max": 45400.0
+}

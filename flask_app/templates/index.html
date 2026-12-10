@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Price Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Car Price Prediction</h1>
+    <p>Estimate a car's price from its specifications. Random Forest trained on the 1985 Auto Imports dataset
+      (test R² {{ metrics.test_r2 }}, average error {{ metrics.test_mape_pct }}%).</p>
+  </header>
+
+  <main>
+    <form method="post" action="{{ url_for('predict_form') }}">
+      {% for title, fields in sections %}
+      <fieldset>
+        <legend>{{ title }}</legend>
+        <div class="grid">
+          {% for f in fields %}
+          <label>
+            <span>{{ labels[f] }}</span>
+            {% if f in categorical %}
+            <select name="{{ f }}">
+              {% for opt in categorical[f].options %}
+              <option value="{{ opt }}" {% if values[f] == opt %}selected{% endif %}>{{ opt }}</option>
+              {% endfor %}
+            </select>
+            {% else %}
+            <input type="number" step="any" name="{{ f }}" value="{{ '%g' % values[f]|float }}"
+                   title="Seen in training: {{ '%g' % numeric[f].min }} – {{ '%g' % numeric[f].max }}" required>
+            {% endif %}
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      {% endfor %}
+      <div class="actions">
+        <button type="submit">Predict price</button>
+        <a href="{{ url_for('home') }}">Reset</a>
+      </div>
+    </form>
+
+    <aside>
+      {% if error %}
+      <div class="card error"><strong>Couldn't predict:</strong> {{ error }}</div>
+      {% elif result %}
+      <div class="card result">
+        <span class="kicker">Estimated price</span>
+        <div class="price">${{ "{:,.0f}".format(result.price) }}</div>
+        <div class="range">Likely range ${{ "{:,.0f}".format(result.low) }} – ${{ "{:,.0f}".format(result.high) }}</div>
+        {% if result.warnings %}
+        <div class="warn">
+          <strong>Outside training range</strong>, so treat this with care:
+          <ul>{% for w in result.warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+      </div>
+      {% else %}
+      <div class="card hint">Fill in the specs (defaults are the typical car in the data) and press <b>Predict price</b>.</div>
+      {% endif %}
+      <div class="card api">
+        <span class="kicker">JSON API</span>
+        <code>POST /api/predict</code>
+        <pre>{"make": "toyota", "engine-size": 120,
+ "horsepower": 95, "curb-weight": 2400}</pre>
+        <small>Missing fields fall back to typical values. See <a href="{{ url_for('schema') }}">/api/schema</a>.</small>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
